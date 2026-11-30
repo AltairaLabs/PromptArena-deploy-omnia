@@ -4,9 +4,9 @@ go 1.26.0
 
 require (
 	github.com/AltairaLabs/PromptKit/runtime/v2 v2.24.0
-	github.com/AltairaLabs/promptarena/v2 v2.8.0
+	github.com/AltairaLabs/promptarena/v2 v2.9.0
 	k8s.io/apiextensions-apiserver v0.37.2
-	k8s.io/apimachinery v0.37.2
+	k8s.io/apimachinery v0.37.3
 	sigs.k8s.io/yaml v1.6.0
 )
 
