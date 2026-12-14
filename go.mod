@@ -6,7 +6,7 @@ require (
 	github.com/AltairaLabs/PromptKit/runtime/v2 v2.27.0
 	github.com/AltairaLabs/promptarena/v2 v2.11.0
 	k8s.io/apiextensions-apiserver v0.37.2
-	k8s.io/apimachinery v0.37.3
+	k8s.io/apimachinery v0.37.4
 	sigs.k8s.io/yaml v1.6.0
 )
 
