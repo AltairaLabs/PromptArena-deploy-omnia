@@ -26,6 +26,7 @@ The adapter maps each concept from a compiled pack to one or more Omnia Kubernet
 - **External authentication** -- the `externalAuth` block configures how the deployed agent authenticates real external traffic (shared token, API keys, OIDC, or edge-trust). Without it, the agent is reachable only from the dashboard (management plane).
 - **Cross-session memory** -- the `memory` block turns on ambient memory recall and tunes retrieval (strategy, limit, deny-filter). Embedding itself is configured at the workspace.
 - **Evals** -- the `evals` block activates eval execution and routes which eval groups run inline (in the runtime) vs. in the per-service-group eval-worker. Eval definitions come from the pack.
+- **Scenarios from recorded sessions** -- `promptarena generate --source omnia` turns the workspace's failing sessions into regression scenarios. See [Generate scenarios from recorded sessions](/how-to/configure/#generate-scenarios-from-recorded-sessions).
 - **Dry-run mode** -- preview every resource the adapter would create or update, without making API calls.
 - **Managed resource labels** -- every resource is labelled with `app.kubernetes.io/managed-by`, pack ID, pack version, and resource type for reliable ownership tracking.
 - **Agent policy** -- tool blocklists defined in the pack are enforced via an AgentPolicy CRD.

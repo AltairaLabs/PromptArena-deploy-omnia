@@ -427,3 +427,40 @@ The adapter validates the configuration before any operation. Validation checks:
 - If `evals` is specified, it is structurally valid: no `inline.groups`/`worker.groups` entry is an empty string (group names are otherwise free-form, resolved against the PromptPack's eval definitions).
 
 Validation errors are returned as a list of human-readable messages.
+
+## Generate scenarios from recorded sessions
+
+`promptarena generate --source omnia` reads the workspace's recorded sessions and writes a scenario for each one. It uses the `api_endpoint`, `workspace` and token of your `deploy` section, and the token's owner needs permission to read the workspace's sessions.
+
+Write a scenario for every session with a failed verdict:
+
+```bash
+promptarena generate --source omnia --config config.arena.yaml --filter-passed=false --output scenarios/regression
+```
+
+Write one for every session that scored below a bound, or never measured that eval. The scenario asserts the bound:
+
+```bash
+promptarena generate --source omnia --config config.arena.yaml --expect 'faithfulness>=0.8' --output scenarios/regression
+```
+
+Use `--workspace` to read another workspace than the configured one. Sessions are read from the workspace's `default` service group.
+
+### What a scenario contains
+
+Each user message becomes a turn, word for word. A file a user attached is kept as a reference into Omnia's media store (`omnia://…`). The file itself is not downloaded, so replace the reference with a file of your own before you run the scenario.
+
+The adapter does no redaction. It writes what Omnia serves, so set up redaction in Omnia.
+
+### Sessions that are refused
+
+A refused session is reported as skipped, with the reason, and the rest are still generated.
+
+| Session | Result |
+|---|---|
+| Records no person | Generated |
+| Belongs to a person, in a workspace with no privacy service | Generated |
+| Belongs to a person, in a workspace with a privacy service | Refused |
+| Recorded by a run on a protected project | Refused |
+
+Omnia lets people opt out of having their conversations reused, and it does not tell the adapter what a person chose. To make a scenario from one of those sessions, save it as a scenario in Omnia, which checks the choice first and records the copy for data erasure.

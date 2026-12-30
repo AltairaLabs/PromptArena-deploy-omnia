@@ -19,16 +19,19 @@ type httpClient struct {
 
 // newHTTPClient creates a real omniaClient backed by HTTP.
 func newHTTPClient(cfg *Config) (omniaClient, error) {
-	token := cfg.resolveToken()
-	if token == "" {
+	if cfg.resolveToken() == "" {
 		return nil, fmt.Errorf("no API token configured")
 	}
+	return httpClientFor(cfg), nil
+}
+
+func httpClientFor(cfg *Config) *httpClient {
 	return &httpClient{
 		baseURL:    cfg.baseURL(),
 		endpoint:   cfg.endpointRoot(),
-		token:      token,
+		token:      cfg.resolveToken(),
 		httpClient: &http.Client{},
-	}, nil
+	}
 }
 
 func (c *httpClient) CreateResource( //nolint:revive // interface implementation
