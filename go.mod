@@ -3,7 +3,7 @@ module github.com/AltairaLabs/promptarena-deploy-omnia
 go 1.26.0
 
 require (
-	github.com/AltairaLabs/PromptKit/runtime/v2 v2.29.0
+	github.com/AltairaLabs/PromptKit/runtime/v2 v2.30.0
 	github.com/AltairaLabs/promptarena/v2 v2.11.0
 	k8s.io/apiextensions-apiserver v0.37.2
 	k8s.io/apimachinery v0.37.3
