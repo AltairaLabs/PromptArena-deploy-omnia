@@ -27,7 +27,7 @@ func (p *Provider) GetProviderInfo(_ context.Context) (*deploy.ProviderInfo, err
 		Version: Version,
 		Capabilities: []string{
 			"plan", "apply", "destroy", "status", deploy.LoginCapability,
-			deploy.PartialApplyStateCapability,
+			deploy.PartialApplyStateCapability, deploy.SessionsCapability,
 		},
 		ConfigSchema: configSchema,
 	}, nil

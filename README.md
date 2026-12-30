@@ -75,6 +75,14 @@ promptarena deploy status     # report live resource health
 promptarena deploy destroy    # tear down (reverse dependency order)
 ```
 
+## Generate scenarios
+
+```bash
+promptarena generate --source omnia --config config.arena.yaml --filter-passed=false   # one scenario per failing session
+```
+
+Sessions that belong to a person are refused when the workspace has a privacy service. See [Generate scenarios from recorded sessions](docs/src/content/docs/how-to/configure.md#generate-scenarios-from-recorded-sessions).
+
 ## Configuration Reference
 
 | Field | Type | Required | Description |
